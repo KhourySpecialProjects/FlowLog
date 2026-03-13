@@ -20,6 +20,14 @@ docker compose up app
 
 To build the image directly (e.g. before pushing to ECR):
 
+**Mac (Apple Silicon / M-series):** ECS tasks run on `linux/amd64` by default, so you must cross-compile:
+
+```bash
+docker buildx build --platform linux/amd64 -t flowlog .
+```
+
+**Windows or Intel Mac:** The default build architecture matches ECS, so no flag is needed:
+
 ```bash
 docker build -t flowlog .
 ```
